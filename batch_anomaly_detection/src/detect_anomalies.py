@@ -1,6 +1,8 @@
+import datetime
+
 import numpy as np
 import pandas as pd
-import datetime
+
 generator = np.random.default_rng(seed=42)
 
 # Define simulate ride data function
@@ -60,9 +62,10 @@ def simulate_ride_data():
 
 # Clustering with DBSCAN
 
+from sklearn import metrics
 from sklearn.cluster import DBSCAN
 from sklearn.preprocessing import StandardScaler
-from sklearn import metrics
+
 
 def detect_ride_anomalies(data, show_plot = True):
     features = data[["distance", "time"]]
@@ -127,8 +130,9 @@ def detect_ride_anomalies(data, show_plot = True):
 
 import matplotlib.pyplot as plt
 
+
 def plot_cluster_results(scaled_data, labels, core_point_mask, clusters):
-    fig = plt.figure(figsize=(10, 10))
+    fig = plt.figure(figsize=(10, 10))  # noqa: F841
     unique_labels = np.unique(labels)
 
     # Generator expression
@@ -159,22 +163,23 @@ def plot_cluster_results(scaled_data, labels, core_point_mask, clusters):
     
 import logging
 import os
+
 logging.basicConfig()
 logging.getLogger().setLevel(level=logging.INFO)
 
 if __name__ == "__main__":
     file_name = "ride_data"
     if os.path.exists(file_name):
-       logging.info("Ride information was read from the CSV file...")
+       logging.info("Ride information was read from the CSV file...")  # noqa: LOG015
        df = pd.read_csv("./src/data/ride_data.csv")
     else:
-        logging.info("Driving data was artificially generated...")
+        logging.info("Driving data was artificially generated...")  # noqa: LOG015
         df = simulate_ride_data()
         df.to_csv("./src/data/" + file_name + ".csv", index=False)
 
-        logging.info("Detect ride anamalies...")
+        logging.info("Detect ride anamalies...")  # noqa: LOG015
         run_metadata = detect_ride_anomalies(data=df, show_plot=True)
 
         df["label"] = run_metadata["labels"]
-        logging.info("Anomaly detection results are recorded in JSON format...")
+        logging.info("Anomaly detection results are recorded in JSON format...")  # noqa: LOG015
         df.to_json("./src/json/" + "ride_json" + ".json", index=False, orient="records")
